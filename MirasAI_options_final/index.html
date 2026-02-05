@@ -1,74 +1,70 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8" />
-    <title>Miras AI - Selçuklu Mitolojik Semboller</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    
-    <link rel="manifest" href="manifest.json">
-    
-    <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8" />
+  <title>Miras AI - Selçuklu Mitolojik Semboller</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@3.21.0/dist/tf.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8/dist/teachablemachine-image.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Teachable Machine / TensorFlow -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@3.21.0/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8/dist/teachablemachine-image.min.js"></script>
 </head>
 <body>
-    <div id="appContainer">
-        <header class="header">
-            <div class="iconCircle">
-                <svg width="46" height="46" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="25" y="25" width="50" height="50" fill="#f9fafb" />
-                    <rect x="25" y="25" width="50" height="50" fill="#f9fafb" transform="rotate(45 50 50)" />
-                </svg>
-            </div>
-            <h1>Miras AI</h1>
-            <p>Selçuklu mitolojik sembollerini tanıyan ve açıklayan dijital asistan</p>
-        </header>
+  <div id="appContainer">
+    <header class="header">
+      <div class="iconCircle">
+  <svg width="46" height="46" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <rect x="25" y="25" width="50" height="50" fill="#f9fafb" />
+    <rect x="25" y="25" width="50" height="50" fill="#f9fafb" transform="rotate(45 50 50)" />
+  </svg>
+</div>
 
-        <main class="mainArea">
-            <section class="leftPanel">
-                <div class="mediaCard">
-                    <video id="cameraView" autoplay muted playsinline></video>
-                    <img id="uploadedImage" alt="Yüklenen görsel" />
-                </div>
+      <h1>Miras AI</h1>
+      <p>Selçuklu mitolojik sembollerini tanıyan ve açıklayan dijital asistan</p>
+    </header>
 
-                <div class="buttonRow">
-                    <button id="startCamera">Kamerayı Aç</button>
-                    <button id="stopCamera">Kamerayı Kapat</button>
-                    
-                    <label id="uploadLabel" for="imageUpload">Görsel Yükle</label>
-                    <input type="file" id="imageUpload" accept="image/*" style="display:none" />
-                </div>
-                
-                <div id="modelStatus">
-                    <span id="statusDot"></span>
-                    <span id="statusText">Model yükleniyor...</span>
-                </div>
-            </section>
+    <main class="mainArea">
+      <!-- Sol panel: kamera + yükleme -->
+      <section class="leftPanel">
+        <div class="mediaCard">
+          <video id="cameraView" autoplay muted playsinline></video>
+          <img id="uploadedImage" alt="Yüklenen görsel" />
+        </div>
 
-            <section class="rightPanel">
-                <div id="chatBox">
-                    </div>
-                <button id="clearChat">Sohbeti Temizle</button>
-            </section>
-        </main>
+        <div class="buttonRow">
+          <button id="startCamera">Kamerayı Aç</button>
+          <button id="stopCamera">Kamerayı Kapat</button>
 
-        <footer class="footer">
-            <p>© 2026 Miras AI — Selçuklu mitolojik sembollerini keşfet</p>
-        </footer>
-    </div>
+          <label id="uploadLabel" for="imageUpload">
+            Görsel Yükle
+            <input type="file" id="imageUpload" accept="image/*" />
+          </label>
+        </div>
 
-    <script src="app.js"></script>
-    <script src="chatbot.js"></script>
-    <script>
-        // İnternetsiz çalışma (Service Worker) kaydı
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('./sw.js')
-                    .then(reg => console.log('Miras AI çevrimdışı kullanıma hazır.', reg))
-                    .catch(err => console.log('Hata:', err));
-            });
-        }
-    </script>
+        <div id="modelStatus" aria-live="polite">Model yükleniyor...</div>
+        <div id="predictionText">—</div>
+      </section>
+
+      <!-- Sağ panel: chatbot -->
+      <section class="rightPanel">
+        <div id="chatbox">
+          <div id="chatMessages" aria-live="polite"></div>
+          <div id="chatOptions" class="chatOptions"></div>
+
+          <button id="clearChatBtn" class="clearChatBtn">Sohbeti Temizle</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      © 2025 Miras AI — Selçuklu mitolojik sembollerini keşfet
+    </footer>
+  </div>
+
+  <script src="symbolData.js"></script>
+  <script src="chatbot.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
